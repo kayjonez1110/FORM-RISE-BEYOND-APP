@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090910">
+<meta name="description" content="FORM: Rise Beyond. Train your body. Strengthen your mind. Recover your energy.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FORM: Rise Beyond</title>
+<style>
+:root{--bg:#090910;--panel:#141421;--panel2:#1b1b2b;--ink:#f5f3ff;--muted:#aaa7bd;--violet:#a78bfa;--pink:#e879f9;--line:#302d43}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#39245b 0,transparent 38%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{padding:25px 20px 14px;max-width:980px;margin:auto}.brand{letter-spacing:.28em;font-weight:900;font-size:13px;color:var(--violet)}h1{font-size:clamp(28px,6vw,46px);line-height:1.05;margin:8px 0}.sub{color:var(--muted);margin:8px 0}
+main{max-width:980px;margin:auto;padding:10px 20px 50px}.hero{background:linear-gradient(135deg,#211a36,#11111c 65%);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;overflow:hidden}.rank{color:#d8c7ff;font-size:12px;letter-spacing:.18em;text-transform:uppercase}.xp{height:9px;background:#302b40;border-radius:20px;overflow:hidden;margin:12px 0 5px}.xp span{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--pink));width:0}.avatar{width:116px;height:116px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#7253a9,#241a3b 65%,#12111b);font-size:56px;box-shadow:0 0 40px #a78bfa35}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.card h2{font-size:16px;margin:0 0 12px}.stat{font-size:27px;font-weight:800}.muted{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button,.btn{border:0;border-radius:11px;padding:10px 13px;background:linear-gradient(100deg,#8b5cf6,#c084fc);color:#100d19;font-weight:750;cursor:pointer}button.secondary{background:#29263a;color:var(--ink);border:1px solid var(--line)}input,select,textarea{width:100%;background:#0e0e18;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:11px;margin:5px 0 10px;font:inherit}label{font-size:13px;color:var(--muted)}.wide{grid-column:1/-1}.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}.tabs button{white-space:nowrap}.hidden{display:none}.quote{font-size:18px;font-weight:650}.pill{display:inline-block;border:1px solid #594879;color:#d8c7ff;border-radius:99px;padding:3px 9px;font-size:11px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr auto}.avatar{width:84px;height:84px;font-size:40px}}
+</style>
+</head>
+<body>
+<header><div class="brand">FORM / RISE BEYOND</div><h1>Become your own hero.</h1><p class="sub">Train your body. Strengthen your mind. Recover your energy.</p></header>
+<main>
+<section class="hero"><div><div class="rank" id="rank">ROGUE · LEVEL 1</div><h2 id="heroName">Your journey begins here</h2><p class="muted" id="heroLine">Every small action is a step forward.</p><div class="xp"><span id="xpBar"></span></div><small class="muted" id="xpText">0 / 100 XP</small></div><div class="avatar" id="avatar">⚔️</div></section>
+<nav class="tabs"><button onclick="show('dashboard')">Dashboard</button><button class="secondary" onclick="show('training')">Training</button><button class="secondary" onclick="show('wellness')">Wellness</button><button class="secondary" onclick="show('journal')">Journal</button></nav>
+<section id="dashboard" class="grid">
+<div class="card"><h2>Today's movement</h2><div class="stat" id="steps">0</div><div class="muted">steps logged</div><label for="stepInput">Update steps</label><input id="stepInput" type="number" min="0" placeholder="e.g. 6500"><button onclick="saveSteps()">Save steps · +5 XP</button></div>
+<div class="card"><h2>Hydration</h2><div class="stat" id="water">0 / 8</div><div class="muted">glasses today</div><div class="actions"><button onclick="addWater()">＋ Add glass</button><button class="secondary" onclick="resetWater()">Reset</button></div></div>
+<div class="card"><h2>Training sessions</h2><div class="stat" id="workouts">0</div><div class="muted">sessions recorded</div><button class="secondary" onclick="show('training')">Log a workout</button></div>
+<div class="card"><h2>Mind & recovery</h2><div class="stat" id="wellnessCount">0</div><div class="muted">wellness check-ins</div><button class="secondary" onclick="show('wellness')">Check in</button></div>
+<div class="card wide"><div class="quote">“The strongest version of you is built one choice at a time.”</div><p class="muted">Consistency over perfection. Your journey, your pace.</p></div>
+</section>
+<section id="training" class="grid hidden">
+<div class="card wide"><h2>Log a training session</h2><label>Activity</label><select id="activity"><option>Strength training</option><option>Walking</option><option>Running</option><option>Yoga</option><option>Mobility</option><option>Home workout</option><option>Other</option></select><label>Duration (minutes)</label><input id="duration" type="number" min="1" placeholder="30"><label>Notes (optional)</label><textarea id="trainingNote" rows="2" placeholder="How did it go?"></textarea><button onclick="logWorkout()">Complete session · +25 XP</button><p class="muted" id="trainingMsg"></p></div>
+<div class="card wide"><h2>Recent training</h2><div id="history" class="muted">Your sessions will appear here.</div></div>
+</section>
+<section id="wellness" class="grid hidden">
+<div class="card"><h2>Mood check-in</h2><label>How are you feeling?</label><select id="mood"><option>Good</option><option>Calm</option><option>Motivated</option><option>Tired</option><option>Anxious</option><option>Low</option></select><button onclick="checkIn()">Save check-in · +10 XP</button></div>
+<div class="card"><h2>Take a mindful pause</h2><p class="muted">Breathe in for four. Hold gently for four. Breathe out for six. Repeat at your own pace.</p><button class="secondary" onclick="alert('Try five slow, comfortable breaths. Stop if you feel dizzy.')">Start breathing pause</button></div>
+<div class="card wide"><h2>Wellness ideas</h2><p class="muted">A short stretch · a few minutes of quiet · gentle yoga · a journal entry · an early night. Rest is part of progress.</p></div>
+</section>
+<section id="journal" class="grid hidden">
+<div class="card wide"><h2>Daily journal</h2><label>What's on your mind?</label><textarea id="journalText" rows="6" placeholder="Write without judgement..."></textarea><button onclick="saveJournal()">Save entry · +5 XP</button><p class="muted" id="journalMsg"></p></div>
+</section>
+<footer class="muted" style="padding:24px 4px;text-align:center">FORM: Rise Beyond · Your progress is saved on this device.</footer>
+</main>
+<script>
+const key='form-rise-beyond-v1';
+let data=JSON.parse(localStorage.getItem(key)||'{"xp":0,"steps":0,"water":0,"workouts":[],"checks":0,"journal":[]}');
+function persist(){localStorage.setItem(key,JSON.stringify(data));render()}
+function rank(){let n=data.xp;return n>=1000?'EMPEROR / EMPRESS':n>=500?'SHADOW NINJA':n>=200?'WARRIOR':'ROGUE'}
+function render(){document.getElementById('rank').textContent=rank()+' · LEVEL '+(Math.floor(data.xp/100)+1);document.getElementById('heroName').textContent=localStorage.getItem('formHeroName')||'Your journey begins here';document.getElementById('xpBar').style.width=(data.xp%100)+'%';document.getElementById('xpText').textContent=(data.xp%100)+' / 100 XP';document.getElementById('steps').textContent=Number(data.steps).toLocaleString();document.getElementById('water').textContent=data.water+' / 8';document.getElementById('workouts').textContent=data.workouts.length;document.getElementById('wellnessCount').textContent=data.checks;document.getElementById('avatar').textContent=data.xp>=500?'👑':data.xp>=200?'🥷':'⚔️';document.getElementById('history').innerHTML=data.workouts.slice(-6).reverse().map(w=>'<p>✦ '+escapeHtml(w.activity)+' · '+w.duration+' min</p>').join('')||'Your sessions will appear here.'}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function gain(n){data.xp+=n;persist()}
+function saveSteps(){data.steps=Math.max(0,Number(document.getElementById('stepInput').value)||0);gain(5)}
+function addWater(){data.water=Math.min(99,data.water+1);persist()}function resetWater(){data.water=0;persist()}
+function logWorkout(){let duration=Math.max(1,Number(document.getElementById('duration').value)||0);if(!duration){document.getElementById('trainingMsg').textContent='Please enter a duration first.';return}data.workouts.push({activity:document.getElementById('activity').value,duration});gain(25);document.getElementById('trainingMsg').textContent='Session saved. Nice work!'}
+function checkIn(){data.checks++;gain(10);alert('Check-in saved. Thank you for showing up for yourself.')}
+function saveJournal(){let v=document.getElementById('journalText').value.trim();if(!v)return;data.journal.push({date:new Date().toLocaleDateString(),text:v});gain(5);document.getElementById('journalText').value='';document.getElementById('journalMsg').textContent='Entry saved on this device.'}
+function show(id){['dashboard','training','wellness','journal'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+</script>
+</body></html>

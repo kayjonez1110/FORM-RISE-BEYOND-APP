@@ -1,0 +1,10 @@
+{
+  "name": "FORM: Rise Beyond",
+  "short_name": "FORM",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090910",
+  "theme_color": "#090910",
+  "description": "Train your body. Strengthen your mind. Recover your energy.",
+  "icons": [{"src":"assets/form-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
